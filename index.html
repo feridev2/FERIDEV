@@ -8,8 +8,18 @@
     <title>FERIDEV | Official Links</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="verify.css">
 </head>
 <body>
+    <div id="turnstile-gate" role="dialog" aria-modal="true" aria-labelledby="turnstile-title">
+        <div class="turnstile-card">
+            <div class="turnstile-logo" aria-hidden="true">F</div>
+            <h2 id="turnstile-title">FERIDEV</h2>
+            <p>Verifikasi keamanan sebelum melanjutkan.</p>
+            <div id="turnstile-container"></div>
+            <p id="turnstile-status" role="status">Memuat verifikasi...</p>
+        </div>
+    </div>
     <div id="particles-js" aria-hidden="true"></div>
     <main class="content-wrapper">
         <section class="profile-section" aria-label="Profil FERIDEV">
@@ -46,5 +56,6 @@
     </main>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="app.js"></script>
+    <script src="verify.js" defer></script>
 </body>
 </html>
