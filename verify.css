@@ -1,20 +1,80 @@
+/* ===== GERBANG TURNSTILE — kotak + animasi ===== */
 #turnstile-gate {
-  position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center;
-  padding: 24px; background: radial-gradient(circle at top, #211010 0, #090909 45%, #000 100%);
+  position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; overflow: hidden;
+  padding: 24px; background: radial-gradient(circle at 50% 0, #2a0810 0, #0a0a0d 48%, #000 100%);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 #turnstile-gate[hidden] { display: none; }
+
+/* Animasi saat verifikasi sukses: panel terbelah naik-turun */
+#turnstile-gate.unlocking { pointer-events: none; animation: gate-out .8s cubic-bezier(.7, 0, .2, 1) forwards; }
+#turnstile-gate.unlocking .turnstile-card { animation: card-out .5s ease-in forwards; }
+@keyframes gate-out { 0% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(50% 0 50% 0); opacity: .2; } }
+@keyframes card-out { to { transform: scale(1.12); opacity: 0; filter: blur(6px); } }
+
+.gate-grid {
+  position: absolute; inset: -44px 0 0 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,31,61,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,31,61,.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+          mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+  animation: gate-grid 5s linear infinite;
+}
+@keyframes gate-grid { to { transform: translateY(44px); } }
+
 .turnstile-card {
-  width: min(100%, 430px); padding: 34px 24px; text-align: center;
-  background: rgba(20,20,20,.97); border: 1px solid #e11; border-radius: 18px;
-  box-shadow: 0 0 28px rgba(255,0,0,.18); color: #fff;
+  position: relative; width: min(100%, 430px); padding: 38px 26px 30px; text-align: center; color: #fff; overflow: hidden;
+  background: linear-gradient(160deg, rgba(24,24,30,.96), rgba(10,10,14,.98));
+  border: 1px solid rgba(255, 31, 61, .55); border-radius: 0;
+  box-shadow: 0 0 40px rgba(255, 31, 61, .18), inset 0 0 30px rgba(255, 31, 61, .05);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  animation: card-in .9s cubic-bezier(.2, .9, .25, 1) both;
 }
+@keyframes card-in { from { opacity: 0; transform: translateY(40px) scale(.92); filter: blur(10px); } }
+
+.turnstile-card .corner { position: absolute; width: 16px; height: 16px; border: 0 solid #ff1f3d; animation: corner-pulse 2.4s ease-in-out infinite; }
+.turnstile-card .corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.turnstile-card .corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.turnstile-card .corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.turnstile-card .corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.card-scan {
+  position: absolute; left: 0; right: 0; top: -30%; height: 30%; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(255,31,61,.12), transparent);
+  animation: beam 4.5s linear infinite;
+}
+
+/* Logo kotak berputar */
 .turnstile-logo {
-  width: 68px; height: 68px; display: grid; place-items: center; margin: 0 auto 14px;
-  border: 2px solid #f22; border-radius: 50%; color: #fff; font-size: 30px; font-weight: 800;
-  box-shadow: 0 0 18px rgba(255,0,0,.35);
+  position: relative; width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 16px;
+  border: 2px solid #ff1f3d; border-radius: 0; color: #fff; font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700;
+  box-shadow: 0 0 22px rgba(255, 31, 61, .45), inset 0 0 14px rgba(255, 31, 61, .25);
+  animation: logo-spin 6s cubic-bezier(.6, 0, .3, 1) infinite;
 }
-.turnstile-card h2 { margin: 8px 0; letter-spacing: 3px; }
-.turnstile-card p { color: #aaa; line-height: 1.5; }
+.turnstile-logo span { animation: logo-counter 6s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes logo-spin { 0%, 55% { transform: rotate(0); } 80%, 100% { transform: rotate(180deg); } }
+@keyframes logo-counter { 0%, 55% { transform: rotate(0); } 80%, 100% { transform: rotate(-180deg); } }
+
+.turnstile-card h2 {
+  position: relative; display: inline-block; margin: 6px 0 8px; font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.9em; letter-spacing: 7px; padding-left: 7px;
+}
+.turnstile-card h2.glitch::before, .turnstile-card h2.glitch::after { color: #19f0ff; }
+.turnstile-card h2.glitch::after { color: #ff1f3d; }
+
+.gate-sub, .turnstile-card p { color: #9a9aa6; line-height: 1.6; font-size: 13px; margin: 6px 0; }
+
 #turnstile-container { display: flex; justify-content: center; min-height: 66px; margin: 24px 0 12px; }
-#turnstile-status { min-height: 24px; font-size: 14px; }
-#turnstile-status.error { color: #ff7777; }
+#turnstile-status { min-height: 24px; font-size: 13px; color: #c9c9d2; }
+#turnstile-status::before { content: '> '; color: #ff1f3d; }
+#turnstile-status.error { color: #ff6b7d; animation: shake .45s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Bar loading kotak */
+.gate-bar { height: 4px; margin-top: 14px; background: rgba(255,255,255,.07); overflow: hidden; }
+.gate-bar i { display: block; height: 100%; width: 35%; background: linear-gradient(90deg, transparent, #ff1f3d, #ff7a8a); animation: bar 1.6s ease-in-out infinite; }
+@keyframes bar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .turnstile-card, .turnstile-logo, .turnstile-logo span, .gate-grid, .gate-bar i { animation: none !important; }
+}
