@@ -3,59 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#050507">
     <meta name="description" content="Official links FERIDEV">
     <title>FERIDEV | Official Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="verify.css">
 </head>
 <body>
+    <!-- ===== GERBANG TURNSTILE ===== -->
     <div id="turnstile-gate" role="dialog" aria-modal="true" aria-labelledby="turnstile-title">
+        <div class="gate-grid" aria-hidden="true"></div>
         <div class="turnstile-card">
-            <div class="turnstile-logo" aria-hidden="true">F</div>
-            <h2 id="turnstile-title">FERIDEV</h2>
-            <p>Verifikasi keamanan sebelum melanjutkan.</p>
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <span class="card-scan" aria-hidden="true"></span>
+
+            <div class="turnstile-logo" aria-hidden="true"><span>F</span></div>
+            <h2 id="turnstile-title" class="glitch" data-text="FERIDEV">FERIDEV</h2>
+            <p class="gate-sub">// Verifikasi keamanan sebelum melanjutkan.</p>
             <div id="turnstile-container"></div>
             <p id="turnstile-status" role="status">Memuat verifikasi...</p>
+            <div class="gate-bar" aria-hidden="true"><i></i></div>
         </div>
     </div>
+
+    <!-- ===== LATAR ===== -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div id="particles-js" aria-hidden="true"></div>
+    <div class="bg-scanlines" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="scan-beam" aria-hidden="true"></div>
+
+    <!-- ===== KONTEN ===== -->
     <main class="content-wrapper">
         <section class="profile-section" aria-label="Profil FERIDEV">
-            <img src="https://files.catbox.moe/zb2mjf.jpg" alt="Logo FERIDEV" class="profile-logo">
-            <h1 class="animated-text">FERIDEV</h1>
-            <p class="description-text">Official links — connect with me</p>
+            <div class="status-chip reveal" style="--d:0">
+                <span class="dot" aria-hidden="true"></span> ONLINE <b>//</b> OFFICIAL
+            </div>
+
+            <div class="avatar reveal" style="--d:1">
+                <span class="avatar-ring" aria-hidden="true"></span>
+                <span class="avatar-ring r2" aria-hidden="true"></span>
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <img src="https://files.catbox.moe/zb2mjf.jpg" alt="Logo FERIDEV" class="profile-logo">
+                <span class="avatar-scan" aria-hidden="true"></span>
+            </div>
+
+            <h1 class="animated-text glitch reveal" data-text="FERIDEV" style="--d:2">FERIDEV</h1>
+            <p class="description-text reveal" style="--d:3">
+                <span class="prompt">&gt;</span>
+                <span id="typewriter" data-text="Official links — connect with me"></span><span class="caret" aria-hidden="true"></span>
+            </p>
         </section>
 
         <nav class="links-container" aria-label="Tautan resmi">
-            <a href="https://feritools.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://feritools.vercel.app/" class="link-card reveal" style="--d:4" target="_blank" rel="noopener noreferrer">
+                <span class="idx" aria-hidden="true">01</span>
                 <i class="fas fa-globe app-icon" aria-hidden="true"></i>
                 <span class="link-text">FERITOOLS</span>
                 <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </a>
 
-            <a href="https://www.tiktok.com/@feridev2" class="link-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.tiktok.com/@feridev2" class="link-card reveal" style="--d:5" target="_blank" rel="noopener noreferrer">
+                <span class="idx" aria-hidden="true">02</span>
                 <i class="fab fa-tiktok app-icon" aria-hidden="true"></i>
                 <span class="link-text">@feridev2</span>
                 <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </a>
 
-            <a href="https://feriai.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://feriai.vercel.app/" class="link-card reveal" style="--d:6" target="_blank" rel="noopener noreferrer">
+                <span class="idx" aria-hidden="true">03</span>
                 <i class="fas fa-robot app-icon" aria-hidden="true"></i>
                 <span class="link-text">FERI AI</span>
                 <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </a>
 
-            <a href="https://ftubex.vercel.app/" class="link-card" target="_blank" rel="noopener noreferrer">
+            <a href="https://ftubex.vercel.app/" class="link-card reveal" style="--d:7" target="_blank" rel="noopener noreferrer">
+                <span class="idx" aria-hidden="true">04</span>
                 <i class="fab fa-youtube app-icon youtube-icon" aria-hidden="true"></i>
                 <span class="link-text">FTUBE X</span>
                 <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </a>
         </nav>
+
+        <div class="ticker reveal" style="--d:8" aria-hidden="true">
+            <div class="ticker-track">
+                <span>FERIDEV ■ OFFICIAL LINKS ■ FERITOOLS ■ FERI AI ■ FTUBE X ■ TIKTOK ■ </span>
+                <span>FERIDEV ■ OFFICIAL LINKS ■ FERITOOLS ■ FERI AI ■ FTUBE X ■ TIKTOK ■ </span>
+            </div>
+        </div>
+        <p class="footer-note reveal" style="--d:9">© FERIDEV <b>//</b> <span id="clock">--:--:--</span></p>
     </main>
+
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="app.js"></script>
+    <script src="ui.js" defer></script>
     <script src="verify.js" defer></script>
 </body>
 </html>
