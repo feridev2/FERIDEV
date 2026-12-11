@@ -1,0 +1,20 @@
+#turnstile-gate {
+  position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center;
+  padding: 24px; background: radial-gradient(circle at top, #211010 0, #090909 45%, #000 100%);
+}
+#turnstile-gate[hidden] { display: none; }
+.turnstile-card {
+  width: min(100%, 430px); padding: 34px 24px; text-align: center;
+  background: rgba(20,20,20,.97); border: 1px solid #e11; border-radius: 18px;
+  box-shadow: 0 0 28px rgba(255,0,0,.18); color: #fff;
+}
+.turnstile-logo {
+  width: 68px; height: 68px; display: grid; place-items: center; margin: 0 auto 14px;
+  border: 2px solid #f22; border-radius: 50%; color: #fff; font-size: 30px; font-weight: 800;
+  box-shadow: 0 0 18px rgba(255,0,0,.35);
+}
+.turnstile-card h2 { margin: 8px 0; letter-spacing: 3px; }
+.turnstile-card p { color: #aaa; line-height: 1.5; }
+#turnstile-container { display: flex; justify-content: center; min-height: 66px; margin: 24px 0 12px; }
+#turnstile-status { min-height: 24px; font-size: 14px; }
+#turnstile-status.error { color: #ff7777; }
