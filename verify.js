@@ -9,6 +9,11 @@
     statusNode.classList.toggle('error', isError);
   }
 
+  function unlock() {
+    gate.classList.add('unlocking');
+    setTimeout(() => { gate.hidden = true; gate.classList.remove('unlocking'); }, 800);
+  }
+
   async function verifyToken(token) {
     setStatus('Memeriksa verifikasi...');
     try {
@@ -18,7 +23,8 @@
       });
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error(result.error || 'Verifikasi gagal.');
-      gate.hidden = true;
+      setStatus('Verifikasi berhasil. Membuka...');
+      unlock();
     } catch (error) {
       setStatus(error.message || 'Verifikasi gagal. Silakan coba lagi.', true);
       if (window.turnstileWidgetId) window.turnstile.reset(window.turnstileWidgetId);
