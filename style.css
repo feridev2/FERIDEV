@@ -1,136 +1,308 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* =========================================================
+   FERIDEV — "Crimson Cyber Terminal"
+   Serba kotak (sudut terpotong), merah neon di atas hitam.
+   ========================================================= */
+:root {
+    --bg: #050507;
+    --panel: rgba(14, 14, 18, .78);
+    --red: #ff1f3d;
+    --red-hot: #ff5468;
+    --red-deep: #7a0014;
+    --cyan: #19f0ff;
+    --text: #f3f3f6;
+    --muted: #8a8a96;
+    --cut: 14px;
+    --font-head: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background-color: #000;
-    color: white;
+    font-family: var(--font-mono);
+    background: var(--bg);
+    color: var(--text);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
     position: relative;
 }
 
-/* Background Partikel */
-#particles-js {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
+::selection { background: var(--red); color: #000; }
+
+/* ================= LATAR ================= */
+.bg-grid {
+    position: fixed; inset: -60px 0 0 0; z-index: 0; pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 31, 61, .10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 31, 61, .10) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    animation: grid-move 6s linear infinite;
+}
+@keyframes grid-move { to { transform: translateY(44px); } }
+
+.bg-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-aurora i {
+    position: absolute; width: 55vmax; height: 55vmax; filter: blur(90px); opacity: .28;
+    background: radial-gradient(circle, var(--red) 0%, transparent 65%);
+    animation: aurora 18s ease-in-out infinite alternate;
+}
+.bg-aurora i:nth-child(1) { top: -25vmax; left: -15vmax; }
+.bg-aurora i:nth-child(2) { bottom: -28vmax; right: -18vmax; background: radial-gradient(circle, #6a00ff 0%, transparent 65%); animation-duration: 24s; opacity: .22; }
+.bg-aurora i:nth-child(3) { top: 30%; left: 40%; width: 30vmax; height: 30vmax; background: radial-gradient(circle, var(--cyan) 0%, transparent 65%); animation-duration: 30s; opacity: .10; }
+@keyframes aurora {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(8vmax, 5vmax) scale(1.2); }
+    100% { transform: translate(-5vmax, 9vmax) scale(.9); }
 }
 
+#particles-js { position: fixed; inset: 0; z-index: 1; }
+
+.bg-scanlines {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: .5;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+    animation: flicker 5s steps(1) infinite;
+}
+@keyframes flicker { 0%,100% { opacity: .5; } 92% { opacity: .5; } 93% { opacity: .22; } 94% { opacity: .55; } 96% { opacity: .3; } }
+
+.bg-vignette {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%);
+}
+
+.scan-beam {
+    position: fixed; left: 0; right: 0; top: -20%; height: 18%; z-index: 3; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgba(255, 31, 61, .10), transparent);
+    animation: beam 7s linear infinite;
+}
+@keyframes beam { to { top: 120%; } }
+
+.cursor-glow {
+    position: fixed; z-index: 2; pointer-events: none; width: 380px; height: 380px; left: 0; top: 0;
+    margin: -190px 0 0 -190px; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(circle, rgba(255, 31, 61, .20), transparent 65%);
+    will-change: transform;
+}
+.cursor-glow.on { opacity: 1; }
+
+/* ================= KONTEN ================= */
 .content-wrapper {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 20px;
-    max-width: 440px;
-    width: 100%;
+    position: relative; z-index: 4; text-align: center;
+    padding: 28px 20px; max-width: 460px; width: 100%;
 }
 
-/* Logo Profil */
+/* Animasi masuk berurutan */
+.reveal {
+    opacity: 0; transform: translateY(26px) scale(.97); filter: blur(8px);
+    animation: reveal .8s cubic-bezier(.2, .9, .25, 1) forwards;
+    animation-delay: calc(var(--d, 0) * .09s + .15s);
+}
+@keyframes reveal { to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* ---- Chip status ---- */
+.status-chip {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+    padding: 6px 14px; font-size: 11px; letter-spacing: 3px; color: var(--red-hot);
+    border: 1px solid rgba(255, 31, 61, .5); background: rgba(255, 31, 61, .07);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.status-chip b { color: var(--muted); font-weight: 400; }
+.dot { width: 8px; height: 8px; background: #2dff7a; box-shadow: 0 0 0 0 rgba(45,255,122,.7); animation: ping 1.6s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(45,255,122,0); } 100% { box-shadow: 0 0 0 0 rgba(45,255,122,0); } }
+
+/* ---- Sudut siku (dipakai di avatar & kartu gerbang) ---- */
+.corner { position: absolute; width: 16px; height: 16px; border: 0 solid var(--red); z-index: 3; animation: corner-pulse 2.4s ease-in-out infinite; }
+.corner.tl { top: -2px; left: -2px;  border-width: 2px 0 0 2px; }
+.corner.tr { top: -2px; right: -2px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: -2px; left: -2px;  border-width: 0 0 2px 2px; }
+.corner.br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+@keyframes corner-pulse { 50% { width: 22px; height: 22px; filter: drop-shadow(0 0 6px var(--red)); } }
+
+/* ---- Avatar KOTAK ---- */
+.avatar { position: relative; width: 132px; height: 132px; margin: 0 auto 22px; }
 .profile-logo {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #ff0000; /* Border merah tipis */
-    margin-bottom: 15px;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); /* Glow merah */
+    position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block;
+    border-radius: 0; border: 2px solid var(--red);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    animation: float 5s ease-in-out infinite;
+    transition: transform .4s cubic-bezier(.2,.9,.25,1), filter .4s;
 }
+.avatar:hover .profile-logo { transform: scale(1.06) rotate(-2deg); filter: saturate(1.3) contrast(1.1); }
+@keyframes float { 50% { transform: translateY(-6px); } }
 
-/* Nama User Tetap Animasi Pelangi (RGB) biar kontras */
+.avatar-ring {
+    position: absolute; inset: -12px; z-index: 0; border: 1px dashed rgba(255, 31, 61, .6);
+    animation: spin 14s linear infinite;
+}
+.avatar-ring.r2 { inset: -22px; border: 1px solid rgba(25, 240, 255, .3); animation: spin 22s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.avatar-scan {
+    position: absolute; left: 0; right: 0; height: 3px; z-index: 2; top: 0;
+    background: linear-gradient(90deg, transparent, var(--red-hot), transparent);
+    box-shadow: 0 0 14px var(--red);
+    animation: avatar-scan 2.8s ease-in-out infinite;
+}
+@keyframes avatar-scan { 0%, 100% { top: 4px; opacity: 0; } 15%, 85% { opacity: 1; } 50% { top: calc(100% - 7px); } }
+
+/* ---- Judul: gradien + glitch ---- */
 .animated-text {
-    margin: 10px 0;
-    font-size: 1.8em;
-    font-weight: 700;
-    background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-    background-size: 400%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: rgb-move 8s linear infinite;
+    position: relative; display: inline-block; margin: 6px 0 4px;
+    font-family: var(--font-head); font-size: 2.6em; font-weight: 700; letter-spacing: 8px; padding-left: 8px;
+    background: linear-gradient(90deg, #ff1f3d, #ff9a3d, #ffe14d, #ff1f3d, #ff3dbb, #ff1f3d);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: reveal .8s cubic-bezier(.2,.9,.25,1) forwards, rgb-move 6s linear infinite;
+    animation-delay: calc(var(--d, 0) * .09s + .15s), 0s;
+}
+@keyframes rgb-move { to { background-position: 300% 0; } }
+
+.glitch::before, .glitch::after {
+    content: attr(data-text); position: absolute; inset: 0; padding-left: inherit; letter-spacing: inherit;
+    -webkit-text-fill-color: initial; background: none; overflow: hidden; pointer-events: none; opacity: 0;
+}
+.glitch::before { color: var(--cyan); animation: glitch-a 4.5s infinite steps(1); }
+.glitch::after  { color: var(--red);  animation: glitch-b 4.5s infinite steps(1); }
+@keyframes glitch-a {
+    0%, 90%, 100% { opacity: 0; transform: none; }
+    91% { opacity: .9; transform: translate(-4px, -1px); clip-path: inset(10% 0 60% 0); }
+    93% { opacity: .9; transform: translate(4px, 1px);  clip-path: inset(55% 0 15% 0); }
+    95% { opacity: .9; transform: translate(-2px, 0);   clip-path: inset(30% 0 35% 0); }
+}
+@keyframes glitch-b {
+    0%, 91%, 100% { opacity: 0; transform: none; }
+    92% { opacity: .9; transform: translate(4px, 1px);  clip-path: inset(65% 0 5% 0); }
+    94% { opacity: .9; transform: translate(-4px, -1px); clip-path: inset(5% 0 70% 0); }
+    96% { opacity: .9; transform: translate(2px, 0);    clip-path: inset(40% 0 30% 0); }
 }
 
-@keyframes rgb-move {
-    0% { background-position: 0%; }
-    100% { background-position: 400%; }
-}
+/* ---- Teks mengetik ---- */
+.description-text { font-size: .88em; color: var(--muted); margin: 6px 0 30px; min-height: 1.6em; }
+.description-text .prompt { color: var(--red); margin-right: 8px; font-weight: 700; }
+.caret { display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: var(--red); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
-.description-text {
-    font-size: 0.9em;
-    color: #888;
-    margin-bottom: 30px;
-}
+/* ================= KARTU LINK (KOTAK) ================= */
+.links-container { display: flex; flex-direction: column; gap: 14px; perspective: 900px; }
 
-.links-container {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* TOMBOL MERAH NEON (Gak RGB lagi kkkk) */
 .link-card {
-    background: rgba(20, 20, 20, 0.8); /* Background hitam pekat dikit */
-    border: 1px solid #ff0000; /* Garis Merah Tipis */
-    padding: 14px 20px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: white;
-    font-size: 1.05em;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 8px rgba(255, 0, 0, 0.2); /* Glow tipis banget */
+    --mx: 50%; --my: 50%;
+    position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate;
+    padding: 16px 20px 16px 16px; text-decoration: none; color: var(--text);
+    font-family: var(--font-head); font-size: 1.1em; font-weight: 600; letter-spacing: 1.5px;
+    background: var(--panel); border: 0; border-radius: 0;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    transition: transform .35s cubic-bezier(.2,.9,.25,1), color .3s, background .3s;
+    transform-style: preserve-3d; will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+}
+/* Bingkai neon berputar (conic) */
+.link-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -2;
+    background: conic-gradient(from var(--ang, 0deg), var(--red-deep), var(--red), var(--red-hot), var(--red-deep) 40%, var(--red-deep));
+    animation: border-spin 4s linear infinite;
+}
+/* Isi kartu (menyisakan 1.5px bingkai) */
+.link-card::after {
+    content: ''; position: absolute; inset: 1.5px; z-index: -1;
+    background:
+        radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 31, 61, .22), transparent 70%),
+        linear-gradient(135deg, #101015, #0a0a0d);
+    clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, 0 100%, 0 calc(var(--cut) - 1px));
+    transition: background .3s;
+}
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes border-spin { to { --ang: 360deg; } }
+
+/* Kilau menyapu */
+.link-card .shine {
+    position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; z-index: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+    transform: skewX(-20deg); animation: shine 5s ease-in-out infinite;
+}
+.link-card:nth-child(2) .shine { animation-delay: .6s; }
+.link-card:nth-child(3) .shine { animation-delay: 1.2s; }
+.link-card:nth-child(4) .shine { animation-delay: 1.8s; }
+@keyframes shine { 0% { left: -40%; } 35%, 100% { left: 140%; } }
+
+.link-card .idx {
+    font-family: var(--font-mono); font-size: 11px; color: var(--red); letter-spacing: 1px;
+    margin-right: 14px; padding-right: 14px; border-right: 1px solid rgba(255,255,255,.12);
+    transition: color .3s;
 }
 
-/* Efek pas kursor/jari nempel */
-.link-card:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 0, 0, 0.1);
-    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); /* Glow jadi terang pas disentuh */
-    border: 1px solid #ff4d4d;
-}
-
-/* Efek Pas Diklik */
-.link-card:active {
-    transform: scale(0.97);
-}
-
-/* Ikon Aplikasi samping teks */
 .app-icon {
-    font-size: 1.4em;
-    margin-right: 15px;
-    color: #ff0000; /* Ikon warna merah neon */
-    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    width: 28px; text-align: center; font-size: 1.35em; margin-right: 16px; color: var(--red);
+    filter: drop-shadow(0 0 6px rgba(255, 31, 61, .6));
+    transition: transform .4s cubic-bezier(.3,1.6,.5,1);
 }
+.link-text { flex-grow: 1; text-align: left; position: relative; }
+.external-icon { color: #666; font-size: .8em; margin-left: 12px; transition: transform .35s, color .3s; }
 
-.link-text {
-    flex-grow: 1;
-    text-align: left;
+.link-card:hover, .link-card:focus-visible { transform: translateY(-4px) scale(1.015); }
+.link-card:hover .app-icon { transform: rotate(-14deg) scale(1.25); animation: wobble .6s ease; }
+.link-card:hover .external-icon { color: var(--red-hot); transform: translate(4px, -4px); }
+.link-card:hover .idx { color: #fff; }
+.link-card:hover .link-text { animation: text-jit .35s steps(2) 1; text-shadow: 0 0 12px rgba(255, 31, 61, .7); }
+@keyframes wobble { 30% { transform: rotate(14deg) scale(1.3); } 60% { transform: rotate(-8deg) scale(1.2); } }
+@keyframes text-jit { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+.link-card:active { transform: scale(.965); }
+.link-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Ripple klik */
+.ripple {
+    position: absolute; z-index: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none;
+    background: rgba(255, 70, 90, .55); animation: ripple .7s ease-out forwards;
 }
+@keyframes ripple { to { transform: scale(26) rotate(45deg); opacity: 0; } }
 
-/* Responsif HP */
+.youtube-icon { color: #ff2a2a; }
+
+/* ================= TICKER & FOOTER ================= */
+.ticker {
+    margin-top: 26px; overflow: hidden; white-space: nowrap; font-size: 11px; letter-spacing: 3px; color: var(--red-hot);
+    border-top: 1px solid rgba(255,31,61,.35); border-bottom: 1px solid rgba(255,31,61,.35); padding: 8px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.ticker-track { display: inline-flex; animation: ticker 22s linear infinite; }
+.ticker-track span { padding-right: 0; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.footer-note { margin: 14px 0 0; font-size: 11px; color: #5d5d68; letter-spacing: 2px; }
+.footer-note b { color: var(--red); font-weight: 400; }
+
+/* Kotak melayang kecil di latar */
+.float-square {
+    position: fixed; z-index: 1; pointer-events: none; border: 1px solid rgba(255, 31, 61, .45);
+    animation: rise linear forwards;
+}
+@keyframes rise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+
+/* ================= RESPONSIF ================= */
 @media (max-width: 480px) {
-    .content-wrapper { width: 90%; }
-    .animated-text { font-size: 1.5em; }
+    .content-wrapper { width: 94%; padding: 22px 14px; }
+    .animated-text { font-size: 2em; letter-spacing: 5px; }
+    .avatar { width: 112px; height: 112px; }
+    .link-card { font-size: 1em; padding: 14px 16px 14px 12px; }
+    .link-card .idx { margin-right: 10px; padding-right: 10px; }
 }
 
-.external-icon {
-    color: #777;
-    font-size: 0.8em;
-    margin-left: 12px;
-}
-
-.youtube-icon {
-    color: #ff2020;
-}
-
-.link-card:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+    .reveal { opacity: 1; transform: none; filter: none; }
 }
